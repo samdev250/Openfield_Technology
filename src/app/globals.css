@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  /* Official Open Field Technologies Brand Palette */
+  --of-navy: #0b1f44;
+  --of-blue: #1a73e8;
+  --of-green: #00a651;
+  --of-gold: #f4b400;
+  --of-light-gray: #f5f7fa;
+  --of-white: #ffffff;
+
+  /* Semantic Surfaces & Ink derived from official palette */
+  --background: var(--of-white);
+  --foreground: var(--of-navy);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-of-navy: var(--of-navy);
+  --color-of-blue: var(--of-blue);
+  --color-of-green: var(--of-green);
+  --color-of-gold: var(--of-gold);
+  --color-of-light: var(--of-light-gray);
+  --color-of-white: var(--of-white);
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--of-white);
+  color: var(--of-navy);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid var(--of-blue);
+  outline-offset: 2px;
+}
+
+@keyframes of-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-of-marquee {
+  animation: of-marquee 34s linear infinite;
+}
+
+.group:hover .animate-of-marquee,
+.animate-of-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
