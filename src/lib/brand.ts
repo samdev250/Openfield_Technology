@@ -13,7 +13,7 @@ export const BRAND_CONFIG = {
   domain: "https://www.openfield.rw",
   headquarters: "Kigali, Nyarugenge, Rwanda",
   assets: {
-    horizontalLogoPath: "/branding/openfieldlogo-transparent.png",
+    horizontalLogoPath: "/branding/openfieldlogo.webp",
     emblemPath: "/branding/open-field-emblem.png",
     hasOfficialHorizontalLogo: true,
     hasOfficialEmblem: false,
