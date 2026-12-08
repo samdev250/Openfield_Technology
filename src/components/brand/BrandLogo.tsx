@@ -33,28 +33,25 @@ export function BrandLogo({
         ? "h-[64px] w-auto sm:h-[76px]"
         : "h-14 w-auto sm:h-[64px]";
 
-    const image = (
-      <Image
-        src={assets.horizontalLogoPath}
-        alt={companyName}
-        width={1227}
-        height={431}
-        priority
-        quality={100}
-        sizes={size === "footer" ? "(max-width: 640px) 260px, 340px" : "(max-width: 640px) 200px, 280px"}
-        className={cn(sizeClasses, "object-contain")}
-      />
+    return (
+      <span className={cn("inline-flex", className)}>
+        <Image
+          src={assets.horizontalLogoPath}
+          alt={companyName}
+          width={1227}
+          height={431}
+          priority
+          quality={100}
+          sizes={size === "footer" ? "(max-width: 640px) 260px, 340px" : "(max-width: 640px) 200px, 280px"}
+          className={cn(
+            sizeClasses,
+            "object-contain",
+            isDarkSurface &&
+              "[filter:drop-shadow(0_0_1px_rgba(255,255,255,0.65))_drop-shadow(0_4px_14px_rgba(255,255,255,0.16))]"
+          )}
+        />
+      </span>
     );
-
-    if (isDarkSurface) {
-      return (
-        <span className={cn("inline-flex rounded-md bg-white px-3 py-2 shadow-sm", className)}>
-          {image}
-        </span>
-      );
-    }
-
-    return <span className={cn("inline-flex", className)}>{image}</span>;
   }
 
   if (variant === "emblem" && assets.hasOfficialEmblem) {
