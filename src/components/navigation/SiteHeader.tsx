@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,13 +8,14 @@ import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { getButtonClasses } from "@/components/ui/Button";
 import { BUSINESS_DIVISIONS } from "@/data/divisions";
-import { PRIMARY_NAV_ITEMS } from "@/data/navigation";
+import { PRIMARY_NAV_ITEMS, SECONDARY_NAV_ITEMS } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpenForPath, setMobileOpenForPath] = useState<string | null>(null);
   const [servicesOpenForPath, setServicesOpenForPath] = useState<string | null>(null);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
   const mobileOpen = mobileOpenForPath === pathname;
   const servicesOpen = servicesOpenForPath === pathname;
@@ -24,6 +25,7 @@ export function SiteHeader() {
       if (e.key === "Escape") {
         setMobileOpenForPath(null);
         setServicesOpenForPath(null);
+        setMobileServicesOpen(false);
       }
     }
     window.addEventListener("keydown", onKeyDown);
@@ -189,21 +191,36 @@ export function SiteHeader() {
 
           <button
             type="button"
-            onClick={() =>
-              setMobileOpenForPath((prev) =>
-                prev === pathname ? null : pathname
-              )
-            }
+            onClick={() => {
+              setMobileOpenForPath((prev) => (prev === pathname ? null : pathname));
+              setMobileServicesOpen(false);
+            }}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-of-navy/15 bg-white text-of-navy hover:bg-of-light xl:hidden"
+            className="group relative inline-flex h-11 w-11 items-center justify-center rounded-xl border border-of-navy/12 bg-white text-of-navy shadow-[0_1px_2px_rgba(11,31,68,0.04)] transition-colors hover:bg-of-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-of-blue xl:hidden"
           >
-            {mobileOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
+            <span className="sr-only">{mobileOpen ? "Close menu" : "Open menu"}</span>
+            <span className="relative h-4 w-5" aria-hidden="true">
+              <span
+                className={cn(
+                  "absolute left-0 top-0 h-[1.5px] w-5 rounded-full bg-current transition-all duration-200 ease-out",
+                  mobileOpen && "top-[7px] rotate-45"
+                )}
+              />
+              <span
+                className={cn(
+                  "absolute left-0 top-[7px] h-[1.5px] w-3.5 rounded-full bg-current transition-all duration-200 ease-out",
+                  mobileOpen && "w-5 -translate-x-0 opacity-0"
+                )}
+              />
+              <span
+                className={cn(
+                  "absolute left-0 top-[14px] h-[1.5px] w-5 rounded-full bg-current transition-all duration-200 ease-out",
+                  mobileOpen && "top-[7px] -rotate-45"
+                )}
+              />
+            </span>
           </button>
         </div>
       </div>
@@ -217,47 +234,140 @@ export function SiteHeader() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-of-navy/10 bg-white xl:hidden"
+            className="overflow-hidden border-t border-of-navy/10 bg-white/98 backdrop-blur-sm xl:hidden"
           >
             <nav
               aria-label="Mobile Navigation"
-              className="mx-auto max-h-[calc(100vh-76px)] max-w-4xl space-y-1 overflow-y-auto px-5 py-5"
+              className="mx-auto max-h-[calc(100dvh-86px)] max-w-4xl overflow-y-auto px-4 py-4 sm:px-6"
             >
-              {PRIMARY_NAV_ITEMS.map((item) => {
-                const active = isRouteActive(item.href);
-                return (
-                  <div key={item.href}>
+              <div className="space-y-1">
+                {PRIMARY_NAV_ITEMS.map((item) => {
+                  const active = isRouteActive(item.href);
+
+                  if (item.hasDropdown) {
+                    return (
+                      <div key={item.href} className="rounded-xl border border-of-navy/8 bg-of-light/40">
+                        <div className="flex items-center">
+                          <Link
+                            href={item.href}
+                            onClick={() => setMobileOpenForPath(null)}
+                            className={cn(
+                              "flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-sm font-semibold transition-colors",
+                              active ? "text-of-blue" : "text-of-navy"
+                            )}
+                          >
+                            <span
+                              className={cn("h-1.5 w-1.5 shrink-0 rotate-45", active ? "bg-of-blue" : "bg-of-navy/25")}
+                              aria-hidden="true"
+                            />
+                            <span className="truncate">{item.label}</span>
+                          </Link>
+                          <button
+                            type="button"
+                            aria-expanded={mobileServicesOpen}
+                            aria-controls="mobile-services-submenu"
+                            aria-label={mobileServicesOpen ? "Collapse Services menu" : "Expand Services menu"}
+                            onClick={() => setMobileServicesOpen((v) => !v)}
+                            className="mr-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-of-navy/70 transition-colors hover:bg-white hover:text-of-navy"
+                          >
+                            <ChevronDown
+                              className={cn("h-4 w-4 transition-transform duration-200", mobileServicesOpen && "rotate-180")}
+                              aria-hidden="true"
+                            />
+                          </button>
+                        </div>
+
+                        <AnimatePresence initial={false}>
+                          {mobileServicesOpen ? (
+                            <motion.div
+                              id="mobile-services-submenu"
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                              className="overflow-hidden"
+                            >
+                              <div className="grid grid-cols-1 gap-1 border-t border-of-navy/8 px-3 py-3 sm:grid-cols-2">
+                                {BUSINESS_DIVISIONS.map((division) => (
+                                  <Link
+                                    key={division.slug}
+                                    href={`/services/${division.slug}`}
+                                    onClick={() => setMobileOpenForPath(null)}
+                                    className="group flex items-start gap-2.5 rounded-lg px-3 py-2 transition-colors hover:bg-white"
+                                  >
+                                    <span
+                                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45"
+                                      style={{ backgroundColor: division.accentHex }}
+                                      aria-hidden="true"
+                                    />
+                                    <span className="min-w-0">
+                                      <span className="block text-[13px] font-medium text-of-navy/85 group-hover:text-of-navy">
+                                        {division.shortTitle}
+                                      </span>
+                                    </span>
+                                  </Link>
+                                ))}
+                              </div>
+                            </motion.div>
+                          ) : null}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  }
+
+                  return (
                     <Link
+                      key={item.href}
                       href={item.href}
+                      onClick={() => setMobileOpenForPath(null)}
                       className={cn(
-                        "flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors",
-                        active ? "bg-of-blue/8 text-of-blue" : "text-of-navy hover:bg-of-light"
+                        "flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
+                        active
+                          ? "bg-of-blue/[0.07] text-of-blue"
+                          : "text-of-navy hover:bg-of-light"
                       )}
                     >
-                      <span>{item.label}</span>
-                      <ArrowRight className="h-4 w-4 opacity-45" aria-hidden="true" />
+                      <span
+                        className={cn("h-1.5 w-1.5 shrink-0 rotate-45", active ? "bg-of-blue" : "bg-of-navy/20")}
+                        aria-hidden="true"
+                      />
+                      <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                      <ArrowRight
+                        className={cn("h-4 w-4 shrink-0", active ? "text-of-blue/50" : "text-of-navy/25")}
+                        aria-hidden="true"
+                      />
                     </Link>
+                  );
+                })}
+              </div>
 
-                    {item.hasDropdown ? (
-                      <div className="mt-1 ml-3 grid grid-cols-1 gap-1 border-l border-of-navy/10 pl-3 sm:grid-cols-2">
-                        {BUSINESS_DIVISIONS.map((division) => (
-                          <Link key={division.slug} href={`/services/${division.slug}`} className="rounded-md px-2.5 py-1.5 text-xs text-of-navy/75 hover:bg-of-light hover:text-of-navy">
-                            {division.number}. {division.shortTitle}
-                          </Link>
-                        ))}
-                      </div>
-                    ) : null}
-                  </div>
-                );
-              })}
+              <div className="mt-4 border-t border-of-navy/10 pt-4">
+                <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 px-1">
+                  {SECONDARY_NAV_ITEMS.map((item) => {
+                    const active = isRouteActive(item.href);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileOpenForPath(null)}
+                        className={cn(
+                          "text-sm font-medium transition-colors",
+                          active ? "text-of-blue" : "text-of-navy/65 hover:text-of-navy"
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                </div>
 
-              <div className="pt-4 border-t border-of-navy/10">
                 <Link
                   href="/contact?category=project"
+                  onClick={() => setMobileOpenForPath(null)}
                   className={getButtonClasses({
                     variant: "primary",
                     size: "md",
-                    className: "w-full",
+                    className: "w-full justify-center",
                   })}
                 >
                   Start a Project
