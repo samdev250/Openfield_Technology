@@ -38,7 +38,7 @@ export function BrandLogo({
       : assets.horizontalLogoPath;
 
     return (
-      <span className={cn("inline-flex", className)}>
+      <span className={cn("inline-flex max-w-full", className)}>
         <Image
           src={logoSrc}
           alt={companyName}
@@ -47,7 +47,7 @@ export function BrandLogo({
           priority
           quality={100}
           sizes={size === "footer" ? "(max-width: 640px) 260px, 340px" : "(max-width: 640px) 200px, 280px"}
-          className={cn(sizeClasses, "object-contain")}
+          className={cn(sizeClasses, "max-w-full object-contain")}
         />
       </span>
     );

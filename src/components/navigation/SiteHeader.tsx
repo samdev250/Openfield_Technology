@@ -39,13 +39,13 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-of-navy/10 bg-white">
-      <div className="mx-auto flex h-[86px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[86px] w-full max-w-[1440px] items-center justify-between gap-3 overflow-x-clip px-4 sm:gap-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-of-blue"
+          className="min-w-0 max-w-[calc(100%-3.5rem)] shrink rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-of-blue sm:max-w-none"
           aria-label="Open Field Technologies Home"
         >
-          <BrandLogo variant="horizontal" tone="light" size="header" />
+          <BrandLogo variant="horizontal" tone="light" size="header" className="max-w-full" />
         </Link>
 
         {/* Desktop Navigation */}
@@ -234,11 +234,11 @@ export function SiteHeader() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-of-navy/10 bg-white/98 backdrop-blur-sm xl:hidden"
+            className="w-full overflow-x-hidden overflow-y-hidden border-t border-of-navy/10 bg-white/98 backdrop-blur-sm xl:hidden"
           >
             <nav
               aria-label="Mobile Navigation"
-              className="mx-auto max-h-[calc(100dvh-86px)] max-w-4xl overflow-y-auto px-4 py-4 sm:px-6"
+              className="mx-auto box-border max-h-[calc(100dvh-86px)] w-full max-w-4xl overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-6"
             >
               <div className="space-y-1">
                 {PRIMARY_NAV_ITEMS.map((item) => {
