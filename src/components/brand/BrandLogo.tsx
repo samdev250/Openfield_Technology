@@ -37,7 +37,7 @@ export function BrandLogo({
       <span
         className={cn(
           "inline-flex",
-          isDarkSurface && "rounded-xl bg-white/[0.07] px-4 py-3 ring-1 ring-white/10 shadow-[0_0_24px_rgba(255,255,255,0.08)]",
+          isDarkSurface && "rounded-xl border border-transparent bg-white/[0.07] px-4 py-3 shadow-[0_0_24px_rgba(255,255,255,0.08)]",
           className
         )}
       >
