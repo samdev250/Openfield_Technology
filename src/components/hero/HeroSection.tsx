@@ -91,19 +91,19 @@ export function HeroSection() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
-              className="flex flex-nowrap items-center gap-2 pt-2 sm:gap-4"
+              className="grid grid-cols-2 items-center gap-2 pt-2 sm:flex sm:flex-nowrap sm:gap-4"
             >
-              <MagneticWrapper>
+              <MagneticWrapper className="block w-full sm:inline-block sm:w-auto">
                 <Link
                   href="/services"
                   className={getButtonClasses({
                     variant: "primary",
                     size: "lg",
                     className:
-                      "min-h-10 whitespace-nowrap px-3 text-[12px] sm:min-h-12 sm:px-6 sm:text-sm",
+                      "min-h-10 w-full justify-center whitespace-nowrap px-2 text-[11px] sm:min-h-12 sm:w-auto sm:px-6 sm:text-sm",
                   })}
                 >
-                  Explore Our Capabilities
+                  Our Capabilities
                   <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 </Link>
               </MagneticWrapper>
@@ -114,7 +114,7 @@ export function HeroSection() {
                   variant: "outline-light",
                   size: "lg",
                   className:
-                    "min-h-10 whitespace-nowrap px-3 text-[12px] sm:min-h-12 sm:px-6 sm:text-sm",
+                    "min-h-10 w-full justify-center whitespace-nowrap px-2 text-[11px] sm:min-h-12 sm:w-auto sm:px-6 sm:text-sm",
                 })}
               >
                 Start a Project
