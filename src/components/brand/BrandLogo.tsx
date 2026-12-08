@@ -33,27 +33,21 @@ export function BrandLogo({
         ? "h-[64px] w-auto sm:h-[76px]"
         : "h-14 w-auto sm:h-[64px]";
 
+    const logoSrc = isDarkSurface
+      ? "/branding/openfieldlogo-white.webp"
+      : assets.horizontalLogoPath;
+
     return (
-      <span
-        className={cn(
-          "inline-flex",
-          isDarkSurface && "rounded-xl border border-transparent bg-white/[0.07] px-4 py-3 shadow-[0_0_24px_rgba(255,255,255,0.08)]",
-          className
-        )}
-      >
+      <span className={cn("inline-flex", className)}>
         <Image
-          src={assets.horizontalLogoPath}
+          src={logoSrc}
           alt={companyName}
           width={1227}
           height={431}
           priority
           quality={100}
           sizes={size === "footer" ? "(max-width: 640px) 260px, 340px" : "(max-width: 640px) 200px, 280px"}
-          className={cn(
-            sizeClasses,
-            "object-contain",
-            isDarkSurface && "[filter:drop-shadow(0_1px_10px_rgba(255,255,255,0.18))]"
-          )}
+          className={cn(sizeClasses, "object-contain")}
         />
       </span>
     );
