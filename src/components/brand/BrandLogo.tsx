@@ -46,8 +46,7 @@ export function BrandLogo({
           className={cn(
             sizeClasses,
             "object-contain",
-            isDarkSurface &&
-              "[filter:drop-shadow(0_0_1px_rgba(255,255,255,0.65))_drop-shadow(0_4px_14px_rgba(255,255,255,0.16))]"
+            isDarkSurface && "brightness-0 invert"
           )}
         />
       </span>
