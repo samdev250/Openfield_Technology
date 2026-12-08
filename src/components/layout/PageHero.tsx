@@ -57,18 +57,12 @@ export function PageHero({
         ? "bg-of-gold"
         : "bg-of-blue";
 
+  const showVideo = Boolean(backgroundVideo) && !prefersReducedMotion && !videoError;
+
   return (
     <section className="relative overflow-hidden bg-of-navy py-16 text-white sm:py-22">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <Image
-          src={backgroundImage.url}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-40"
-        />
-        {backgroundVideo && !prefersReducedMotion && !videoError ? (
+        {showVideo ? (
           <video
             ref={videoRef}
             key={backgroundVideo}
@@ -77,18 +71,27 @@ export function PageHero({
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
             poster={backgroundImage.url}
             onLoadedMetadata={(e) => {
               e.currentTarget.defaultPlaybackRate = PLAYBACK_RATE;
               e.currentTarget.playbackRate = PLAYBACK_RATE;
             }}
             onError={() => setVideoError(true)}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover will-change-transform"
           />
-        ) : null}
-        <div className="absolute inset-0 bg-of-navy/58" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,31,68,0.92)_0%,rgba(11,31,68,0.72)_45%,rgba(11,31,68,0.42)_100%)]" />
+        ) : (
+          <Image
+            src={backgroundImage.url}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        )}
+        <div className="absolute inset-0 bg-of-navy/35" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,31,68,0.78)_0%,rgba(11,31,68,0.52)_45%,rgba(11,31,68,0.22)_100%)]" />
       </div>
 
       <Container className="relative">

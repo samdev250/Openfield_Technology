@@ -30,8 +30,8 @@ export function BrandLogo({
   if (variant === "horizontal" && assets.hasOfficialHorizontalLogo) {
     const sizeClasses =
       size === "footer"
-        ? "h-16 w-auto sm:h-20"
-        : "h-12 w-auto sm:h-14";
+        ? "h-[72px] w-auto sm:h-[88px]"
+        : "h-14 w-auto sm:h-[64px]";
 
     return (
       <Image
@@ -40,7 +40,8 @@ export function BrandLogo({
         width={1227}
         height={431}
         priority
-        unoptimized
+        quality={100}
+        sizes={size === "footer" ? "(max-width: 640px) 260px, 360px" : "(max-width: 640px) 200px, 280px"}
         className={cn(sizeClasses, "object-contain", className)}
       />
     );
