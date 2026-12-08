@@ -38,8 +38,8 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-of-navy/10 bg-white">
-      <div className="mx-auto flex h-[86px] w-full max-w-[1440px] items-center justify-between gap-3 overflow-x-clip px-4 sm:gap-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-of-navy/10 bg-white max-xl:overflow-x-clip">
+      <div className="mx-auto flex h-[86px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="min-w-0 max-w-[calc(100%-3.5rem)] shrink rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-of-blue sm:max-w-none"
